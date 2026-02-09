@@ -1,33 +1,31 @@
 import os
 import sys
 
-def exemplo_funcao(var1: int, var2: int) -> int:
-    if not isinstance(var1, int) or not isinstance(var2, int):
-        raise TypeError("Both arguments must be integers")
-    resultado = var1 + var2
+def exemplo_funcao(numero, texto):
+    if not isinstance(numero, (int, float)) or not isinstance(texto, (int, float, str)):
+        raise ValueError("Invalid input types")
+    return numero + int(texto)
+
+def calculo_inadequado(valor_global):
+    for i in range(10):
+        resultado = i + valor_global
     return resultado
 
-def calculo_inadequado(local_var):
-    resultado = 0
-    for i in range(10):
-        resultado = i + local_var
-    print(resultado)
-
 def leitura_arquivo():
-    if not os.path.exists('arquivo_inexistente.txt'):
-        print("File does not exist")
-        return
-    # Abertura de arquivo com gerenciamento de contexto
+    # Abertura de arquivo sem gerenciamento de contexto
     with open('arquivo_inexistente.txt', 'r') as arquivo:
         linhas = arquivo.readlines()
         print(linhas)
 
 def main():
     try:
-        exemplo_funcao(5, 10)  # Erro de tipo corrigido para números inteiros
-    except TypeError as e:
-        print(e)
-    calculo_inadequado(10)
+        print(exemplo_funcao(5, '10'))  # Erro de tipo resolvido
+    except ValueError as e:
+        print(f"Error in exemplo_funcao: {e}")
+        
+    resultado = calculo_inadequado(10)
+    print(resultado)
+
     leitura_arquivo()
 
 if __name__ == "__main__":

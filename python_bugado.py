@@ -15,7 +15,7 @@ def string_format_issue():
     print("Hello %s" % age)
 
 def nested_conditions(i):
-    if i < 10 and i < 5:
+    if i < 5:
         print("Nested conditionals")
 
 INVALID_VARIABLE = "This is defined after being used"
