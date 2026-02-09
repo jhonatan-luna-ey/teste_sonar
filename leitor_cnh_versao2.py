@@ -1,3 +1,4 @@
+```python
 import easyocr
 import os
 import re
@@ -9,13 +10,12 @@ path_image = "C://Users//NZ366ES//OneDrive - EY//Documents//Projeto Interno - Ci
 
 PATTERN_NOME = r"(?im)NOME\s*(?P<nome>.+)\s*DOC."
 PATTERN_RG = r"(?im)EMISSOR[A-Z\s]*(?P<rg>\d{6,9})\s*(?P<org_emissor>\w+)\s*CPF"
-# PATTERN_CPF = r"(?im)(?P<cpf>\d{3}[\s|.]\d{3}[\s|.]\d{3}[\s|-]\d{2})"
 PATTERN_CPF = r"(?im)CPF.+(?P<cpf>\d{3}[\s|.]*\d{3}[\s|.]*\d{3}[\s|-]*\d{2}).+FILIA"
 PATTERN_DTNASCIMENTO = r"(?im)(?P<dt_nascimento>\d{2}/\d{2}/\d{4})\s?FILIAÇÃO"
 PATTERN_FILIACAO = r"(?im)FILIAÇÃO(?P<filiacao>.+)\s?PERMISSÃO"
 PATTERN_NUM_REGISTRO = r"(?im)(?P<no_registro>\d{11})"
 PATTERN_CAT_HAB = r"(?im)CAT. HAB..+(?P<categoria>\bAB\b|\bA\b|\bB\b|\bC\b|\bD\b|\bE\b)\s+"
-PATTERN_VALIDADE_1A_HABILITACAO = r"(?im)VALIDADE[A-Z0-9ÇÃª\s]+(?P<validade>\d{2}/\d{2}/\d{4})\s?" \
+PATTERN_VALIDADE_1A_HABILITACAO = r"(?im)VALIDADE[A-Z0-9ÇÃê\s]+(?P<validade>\d{2}/\d{2}/\d{4})\s?" \
                                   r"(?P<primeirahabilitacao>\d{2}/\d{2}/\d{4})"
 PATTERN_STARTS_WITH_VALIDADE = r"(?im)VALIDADE.+"
 
@@ -52,7 +52,6 @@ def exporta_cnh_texto(texto, nome_arquivo):
         f.writelines(texto)
 
 def ajeitar_cpf(cpf):
-    #PATTERN_CPF_GROUPED = r"(?im)(?P<PtUm>\d{3})[\s|.](?P<PtDois>\d{3})[\s|.](?P<PtTres>\d{3})[\s|-](?P<digitoVerif>\d{2})"
     PATTERN_CPF_GROUPED = r"(?im)CPF.+(?P<PtUm>\d{3})[\s|.]*(?P<PtDois>\d{3})[\s|.]*(?P<PtTres>\d{3})[\s|-]*(?P<digitoVerif>\d{2}).+FILIA"
     PATTERN_CPF_FIXED = r"\g<PtUm>.\g<PtDois>.\g<PtTres>-\g<digitoVerif>"
     return re.sub(PATTERN_CPF_GROUPED, PATTERN_CPF_FIXED, cpf)
@@ -103,8 +102,6 @@ def scanner_carteira(texto):
                      PATTERN_FILIACAO, PATTERN_DTNASCIMENTO,
                      PATTERN_NUM_REGISTRO, PATTERN_CAT_HAB]
 
-    # O código abaixo vai iterar por cada padrão representando um campo da
-    # carteira de habilitação. Se encontrar match, ele vai imprimir o valor.
     for cada_pattern in list_patterns:
         match_iter = re.finditer(cada_pattern, texto)
 
@@ -125,21 +122,13 @@ def scanner_carteira(texto):
                     dict_campos[key] = value
                     break
 
-    # A funcao extrair_validade_1a_habilitacao capturar data de validade e de 1a habilitação separadamente.
-    # De acordo com a leitura das carteiras de exemplo, nao havia um padrao definido de scanner
-    # na hora de capturar essas duas datas a não ser que as datas vinham após a palavra VALIDADE.
-    # Logo, o programa vai definir qual das duas datas após a palavra VALIDADE é a expiração da carteira
-    # e qual data é a da 1a habilitação tirada.
     try:
         texto_validade = re.search(PATTERN_STARTS_WITH_VALIDADE, texto)
         extrair_validade_1a_habilitacao(texto_validade.group(0))
     except AttributeError:
         print("Validade não encontrada!")
 
-
-
     print("Leitura da carteira concluida!")
-
 
 def converter_letras_vermelhas(path_imagem):
     """
@@ -155,18 +144,13 @@ def converter_letras_vermelhas(path_imagem):
 
     new_image = []
 
-    # item = pixel em rgb Ex: (19,26,55)
-    # d = array de pixels rgb
     for item in d:
 
-        # change all red pixels to yellow
-        # item[0] = R; item[1] = G; item[2] = B
         if (item[0] in list(range(120, 256))) and (item[1] in list(range(0, 140))) and (item[2] in list(range(0, 140))):
             new_image.append((0, 0, 0))
         else:
             new_image.append(item)
 
-    # update image data
     img.putdata(new_image)
     img.save("imagem_tratada.jpg")
     print("Carteira convertida com sucesso!")
@@ -182,7 +166,6 @@ def tratamento_carteira(path_cnh):
     print("Começando o tratamento da imagem da carteira...")
     img = cv.imread(path_cnh)
 
-    # Extrai as letras
     gray = cv.cvtColor(img, cv.COLOR_BGR2GRAY)
     blurred = cv.GaussianBlur(gray, (7, 7), 0)
 
@@ -198,28 +181,4 @@ def tratamento_carteira(path_cnh):
 
     print("Carteira tratada com sucesso!")
     return output_path
-
-
-# i = 1
-# for cada_cnh in os.listdir(path_image):
-#     if cada_cnh.endswith((".jpeg", ".jpg", ".png")):
-#         path = path_image + f"//{cada_cnh}"
-#         img_tratada = converter_letras_vermelhas(path)
-#
-#         # Desenha a borda
-#         reader = easyocr.Reader(["pt"])
-#         borda = reader.readtext("./imagem_tratada.jpg", detail=1, paragraph=False)
-#         img = Image.open("./imagem_tratada.jpg")
-#         cnh_with_border = draw_boxes(img, borda)
-#         cnh_with_border.show()
-#
-#         result = reader.readtext("./imagem_tratada.jpg", detail=0, paragraph=False) # aproveitar o resultado da borda
-#         result_text = ' '.join(result)
-#         print(f"Leitura da carteira:\n{result_text}")
-#
-#         exporta_cnh_texto(result, cada_cnh)
-#
-#         print(f"\nDados da carteira {i}:")
-#         scanner_carteira(result_text)
-#         i += 1
-# print("Todas as CNHs foram lidas com sucesso")
+```

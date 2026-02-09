@@ -4,9 +4,6 @@ from PyQt6 import uic, QtWidgets
 from PIL import Image, ImageDraw
 import os
 import leitor_cnh_versao2 as func_cnh
-
-###### QFileDialog em https://www.tutorialspoint.com/pyqt/pyqt_qfiledialog_widget.htm
-
 import sys
 
 class UI(QWidget):
@@ -15,7 +12,6 @@ class UI(QWidget):
 
         self.path_foto = ""
 
-        # Carregando a interface
         uic.loadUi("interface.ui", self)
 
         self.pathPhoto = self.findChild(QLineEdit, "pathPhoto")
@@ -33,7 +29,6 @@ class UI(QWidget):
 
         self.interfaceInicial()
 
-        # Conectando aos botões:
         self.buttonCarregarPhoto.clicked.connect(self.carregarFoto)
         self.pathPhoto.returnPressed.connect(self.carregarFotoLineEdit)
 
@@ -67,7 +62,6 @@ class UI(QWidget):
             self.pathPhoto.setText("")
 
     def lerCarteira(self, path):
-        # Zerar algum campo previamente preenchido
         self.nome.setText("")
         self.identidade.setText("")
         self.cpf.setText("")
@@ -79,14 +73,10 @@ class UI(QWidget):
         self.primeiraHabilitacao.setText("")
         self.barraProgresso.setValue(20)
 
-        # Tratando a imagem
         img_tratada = func_cnh.tratamento_carteira(path)
         self.barraProgresso.setValue(25)
 
-        # Desenha a borda
         reader = easyocr.Reader(["pt"])
-        # borda = reader.readtext("./imagem_tratada.jpg", detail=1, paragraph=False)
-        # img = Image.open("./imagem_tratada.jpg")
         print("Delimitando os campos da carteira...")
         borda = reader.readtext(img_tratada, detail=1, paragraph=False)
         self.barraProgresso.setValue(30)
@@ -97,26 +87,21 @@ class UI(QWidget):
         cnh_with_border.show()
         self.barraProgresso.setValue(50)
 
-        # Transformar em texto continuo o texto lido pelo easyOCR
         print("Convertendo imagem a carteira para texto...")
-        # result = reader.readtext("./imagem_tratada.jpg", detail=0, paragraph=False)
         result = reader.readtext(path, detail=0, paragraph=False)
         self.barraProgresso.setValue(60)
         result_text = ' '.join(result)
         self.barraProgresso.setValue(70)
 
-        # exporta o resultado da leitura em texto
         print("Exportando a carteira em texto no arquivo output.txt...")
         self.barraProgresso.setValue(75)
         func_cnh.exporta_cnh_texto(result_text, "output")
         self.barraProgresso.setValue(80)
 
-        # Fazer o scanner dos dados
         print("Escaneando campos da carteira...")
         func_cnh.scanner_carteira(result_text)
         self.barraProgresso.setValue(90)
 
-        # Registrar os campos no campo texto de cada categoria
         self.nome.setText(func_cnh.dict_campos.get("nome"))
         self.identidade.setText(f"{str(func_cnh.dict_campos.get('rg'))} {func_cnh.dict_campos.get('org_emissor')}")
         self.cpf.setText(func_cnh.dict_campos.get("cpf"))
@@ -128,14 +113,10 @@ class UI(QWidget):
         self.primeiraHabilitacao.setText(func_cnh.dict_campos.get("primeirahabilitacao"))
         self.barraProgresso.setValue(100)
 
-        # Mostrar mensagem que a carteira foi lida com sucesso
         QMessageBox.information(self, "Parabéns", "Carteira lida com sucesso")
-
-        # Zerar a barra de progresso e remover a visibilidade da barra de progresso
         self.barraProgresso.setValue(0)
         self.barraProgresso.setVisible(False)
 
-# Código básico para executar a janela
 app = QApplication(sys.argv)
 window = UI()
 window.show()

@@ -1,8 +1,12 @@
+```python
 import os
 import subprocess
+import logging
 from flask import Flask, request
 
 app = Flask(__name__)
+logger = logging.getLogger(__name__)
+logging.basicConfig(level=logging.INFO)
 
 # Erro 1: Exposição de dados sensíveis
 @app.route('/api/v1/show_password')
@@ -18,7 +22,7 @@ def run_command():
     return str(result)
 
 @app.route('/api/v1/files')
-def readFile():
+def read_file():
     filepath = request.args.get('filepath')
     # Erro 3: Leitura de caminho de arquivo tratada inseguramente
     file = open( filepath , 'r') # Dangerous path traversal without checking
@@ -26,16 +30,13 @@ def readFile():
     file.close()
     return content
 
-# Erro 4: função que nunca é usada
-def unused_function():
-    print("Estou perdido aqui!")
-
 # Erro 5: Uso desnecessário de recursos em um loop
-def accumulate_large_list():
-    largeList = []
+def accumulate_large_numbers():
+    large_numbers = []
     for i in range(10000000):
-        largeList.append(i)
-    return sum(largeList)
+        large_numbers.append(i)
+    return sum(large_numbers)
 
 if __name__ == "__main__":
     app.run(debug = True)
+```
