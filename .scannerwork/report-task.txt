@@ -2,5 +2,5 @@ projectKey=teste_sonar
 serverUrl=http://ec2-3-221-5-173.compute-1.amazonaws.com:9000
 serverVersion=9.4.0.54424
 dashboardUrl=http://ec2-3-221-5-173.compute-1.amazonaws.com:9000/dashboard?id=teste_sonar
-ceTaskId=AZxD1EMAdXbUJofccOXY
-ceTaskUrl=http://ec2-3-221-5-173.compute-1.amazonaws.com:9000/api/ce/task?id=AZxD1EMAdXbUJofccOXY
+ceTaskId=AZxD2X_vdXbUJofccOXZ
+ceTaskUrl=http://ec2-3-221-5-173.compute-1.amazonaws.com:9000/api/ce/task?id=AZxD2X_vdXbUJofccOXZ
