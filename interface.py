@@ -77,7 +77,7 @@ class UI(QWidget):
         self.barraProgresso.setValue(25)
 
         reader = easyocr.Reader(["pt"])
-        print("Delimitando os campos da carteira...")
+        logger.info("Delimitando os campos da carteira...")
         borda = reader.readtext(img_tratada, detail=1, paragraph=False)
         self.barraProgresso.setValue(30)
         img = Image.open(img_tratada)
@@ -87,18 +87,18 @@ class UI(QWidget):
         cnh_with_border.show()
         self.barraProgresso.setValue(50)
 
-        print("Convertendo imagem a carteira para texto...")
+        logger.info("Convertendo imagem a carteira para texto...")
         result = reader.readtext(path, detail=0, paragraph=False)
         self.barraProgresso.setValue(60)
         result_text = ' '.join(result)
         self.barraProgresso.setValue(70)
 
-        print("Exportando a carteira em texto no arquivo output.txt...")
+        logger.info("Exportando a carteira em texto no arquivo output.txt...")
         self.barraProgresso.setValue(75)
         func_cnh.exporta_cnh_texto(result_text, "output")
         self.barraProgresso.setValue(80)
 
-        print("Escaneando campos da carteira...")
+        logger.info("Escaneando campos da carteira...")
         func_cnh.scanner_carteira(result_text)
         self.barraProgresso.setValue(90)
 

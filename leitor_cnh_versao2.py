@@ -11,24 +11,24 @@ path_image = "C://Users//NZ366ES//OneDrive - EY//Documents//Projeto Interno - Ci
 PATTERN_NOME = r"(?im)NOME\s*(?P<nome>.+)\s*DOC."
 PATTERN_RG = r"(?im)EMISSOR[A-Z\s]*(?P<rg>\d{6,9})\s*(?P<org_emissor>\w+)\s*CPF"
 PATTERN_CPF = r"(?im)CPF.+(?P<cpf>\d{3}[\s|.]*\d{3}[\s|.]*\d{3}[\s|-]*\d{2}).+FILIA"
-PATTERN_DTNASCIMENTO = r"(?im)(?P<dt_nascimento>\d{2}/\d{2}/\d{4})\s?FILIAÇÃO"
-PATTERN_FILIACAO = r"(?im)FILIAÇÃO(?P<filiacao>.+)\s?PERMISSÃO"
+PATTERN_DTNASCIMENTO = r"(?im)(?P<dt_nascimento>\d{2}/\d{2}/\d{4})\s?FILIAÃ‡ÃƒO"
+PATTERN_FILIACAO = r"(?im)FILIAÃ‡ÃƒO(?P<filiacao>.+)\s?PERMISSÃƒO"
 PATTERN_NUM_REGISTRO = r"(?im)(?P<no_registro>\d{11})"
 PATTERN_CAT_HAB = r"(?im)CAT. HAB..+(?P<categoria>\bAB\b|\bA\b|\bB\b|\bC\b|\bD\b|\bE\b)\s+"
-PATTERN_VALIDADE_1A_HABILITACAO = r"(?im)VALIDADE[A-Z0-9ÇÃê\s]+(?P<validade>\d{2}/\d{2}/\d{4})\s?" \
+PATTERN_VALIDADE_1A_HABILITACAO = r"(?im)VALIDADE[A-Z0-9Ã‡ÃƒÃª\s]+(?P<validade>\d{2}/\d{2}/\d{4})\s?" \
                                   r"(?P<primeirahabilitacao>\d{2}/\d{2}/\d{4})"
 PATTERN_STARTS_WITH_VALIDADE = r"(?im)VALIDADE.+"
 
 dict_campos = {}
+
 """
 Pelos testes realizados, o EasyOCR le as imagens de cima pra baixo e de esquerda para direita
 
-
 O resultado ele armazena em uma lista de palavras isoladas
 
-O modo paragraph está ligado para que o programe agrupe em blocos de palavras. 
+O modo paragraph estÃ¡ ligado para que o programe agrupe em blocos de palavras. 
 
-Em fotos de baixa resolução, o EasyOCR tem dificuldade de detectar as palavras chaves para o reconhecimento de 
+Em fotos de baixa resoluÃ§Ã£o, o EasyOCR tem dificuldade de detectar as palavras chaves para o reconhecimento de 
 campos (NOME, DOC. IDENTIDADE)
 
 """
@@ -90,9 +90,9 @@ def limpa_nome(value):
     """
     :param value:
     :return: texto com letras minusculas, acentos e caracteres especiais removidos (erros de leitura do EasyOCR).
-    Válido para campos que só aceita A-Z maiúsculos.
+    VÃ¡lido para campos que sÃ³ aceita A-Z maiÃºsculos.
     """
-    new_value = re.sub(r"[0-9a-z:;.çáéíóúâêîôû!@#$%^&*()]+", "", value)
+    new_value = re.sub(r"[0-9a-z:;.Ã§Ã¡Ã©Ã­Ã³ÃºÃ¢ÃªÃ®Ã´Ã»!@#$%^&*()]+", "", value)
     new_value = re.sub(r"\s{2,}", " ", new_value)
     return new_value
 
@@ -126,7 +126,7 @@ def scanner_carteira(texto):
         texto_validade = re.search(PATTERN_STARTS_WITH_VALIDADE, texto)
         extrair_validade_1a_habilitacao(texto_validade.group(0))
     except AttributeError:
-        print("Validade não encontrada!")
+        print("Validade nÃ£o encontrada!")
 
     print("Leitura da carteira concluida!")
 
@@ -136,7 +136,7 @@ def converter_letras_vermelhas(path_imagem):
     :param path_imagem:
     :return: img - Imagem convertida com as letras pretas no lugar das vermelhas na CNH
     """
-    print("Começando o processamento da carteira...")
+    print("ComeÃ§ando o processamento da carteira...")
     img = Image.open(path_imagem)
     img = img.convert("RGB")
 
@@ -158,12 +158,12 @@ def converter_letras_vermelhas(path_imagem):
 
 def tratamento_carteira(path_cnh):
     """
-    Este programa cria uma máscara da carteira em tom de cinza, eliminando o fundo da carteira
+    Este programa cria uma mÃ¡scara da carteira em tom de cinza, eliminando o fundo da carteira
     para deixar os textos mais limpos utilizando adaptive threshold
     :param path_imagem:
     :return: img - Imagem convertida com as letras pretas no lugar das vermelhas na CNH
     """
-    print("Começando o tratamento da imagem da carteira...")
+    print("ComeÃ§ando o tratamento da imagem da carteira...")
     img = cv.imread(path_cnh)
 
     gray = cv.cvtColor(img, cv.COLOR_BGR2GRAY)

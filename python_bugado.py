@@ -1,4 +1,4 @@
-class CorrectlyNamedClass:
+class BugClass:
     @staticmethod
     def no_parameter():
         print("No parameters here")
@@ -6,7 +6,8 @@ class CorrectlyNamedClass:
     def another_error(self):
         print("No 'self' parameter here")
 
-def correct_name_function():
+
+def wrong_name_function():
     print(INVALID_VARIABLE)
 
 def string_format_issue():
@@ -17,11 +18,11 @@ def nested_conditions(i):
         print("Nested conditionals")
 
 INVALID_VARIABLE = "This is defined after being used"
-bugObject = CorrectlyNamedClass()
+bugObject = BugClass()
 bugObject.no_parameter()
 bugObject.another_error()
 
-correct_name_function()
+wrong_name_function()
 
 string_format_issue()
 
