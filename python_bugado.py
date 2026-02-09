@@ -11,6 +11,7 @@ def wrong_name_function():
     print(INVALID_VARIABLE)
 
 def string_format_issue():
+    age = 30
     print("Hello %s" % age)
 
 def nested_conditions(i):

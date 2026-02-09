@@ -1,12 +1,13 @@
 import os
 import sys
+import subprocess
 
-def add_bug(a, b):
+def add_numbers(a, b):
     result = a + b
     print(result)
 
 def show_vulnerability(name):
-    os.system("echo Hello, " + name)
+    subprocess.run(['echo', 'Hello,', name])
 
 def main():
     if len(sys.argv) > 1:
@@ -14,6 +15,6 @@ def main():
     else:
         name = "World"
     show_vulnerability(name)
-    add_bug(2, 2)
+    add_numbers(2, 2)
 
 main()
