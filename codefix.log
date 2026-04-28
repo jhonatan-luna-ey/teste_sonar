@@ -1,0 +1,30 @@
+2026-04-28 11:31:30: INFO - Programa Codefix iniciado com sucesso
+2026-04-28 11:31:30: INFO - Programa Codefix iniciado com sucesso
+2026-04-28 11:31:30: INFO - Programa Codefix iniciado com sucesso
+2026-04-28 11:31:30: INFO - Programa Codefix iniciado com sucesso
+2026-04-28 11:31:41: INFO - Programa Codefix iniciado com sucesso
+2026-04-28 11:31:41: INFO - Programa Codefix iniciado com sucesso
+2026-04-28 11:31:41: WARNING - Repositorio teste_sonar ja criado!
+2026-04-28 11:31:41: INFO - Baixando as ultimas atualizacoes do repositorio teste_sonar
+2026-04-28 11:31:43: INFO - Repositório teste_sonar atualizado com sucesso
+2026-04-28 11:31:43: INFO - Arquivo sonar-project.properties ja existe.
+2026-04-28 11:32:09: INFO - Sonar Scanner executado com sucesso
+2026-04-28 11:32:20: INFO - Resultados do scanner do repositório teste_sonar
+2026-04-28 11:32:20: INFO - Codigo: leitor_cnh_versao2.py	Linha: 12	Issue: Remove this commented out code.
+2026-04-28 11:32:20: INFO - Codigo: leitor_cnh_versao2.py	Linha: 55	Issue: Remove this commented out code.
+2026-04-28 11:32:20: INFO - Codigo: leitor_cnh_versao2.py	Linha: 203	Issue: Remove this commented out code.
+2026-04-28 11:32:20: INFO - Codigo: python_bugado.py	Linha: 1	Issue: Rename class "bugClass" to match the regular expression ^_?([A-Z_][a-zA-Z0-9]*|[a-z_][a-z0-9_]*)$.
+2026-04-28 11:32:20: INFO - Codigo: python_bugado.py	Linha: 6	Issue: Add a "self" or class parameter
+2026-04-28 11:32:20: INFO - Codigo: python_bugado.py	Linha: 10	Issue: Rename function "wrongNameFunction" to match the regular expression ^[a-z_][a-z0-9_]*$.
+2026-04-28 11:32:20: INFO - Codigo: python_bugado.py	Linha: 11	Issue: Remove the unused local variable "wrong_name".
+2026-04-28 11:32:20: INFO - Codigo: python_bugado.py	Linha: 15	Issue: Remove the unused local variable "name".
+2026-04-28 11:32:20: INFO - Codigo: python_bugado.py	Linha: 20	Issue: Merge this if statement with the enclosing one.
+2026-04-28 11:32:20: INFO - Codigo: teste_erros.py	Linha: 21	Issue: Rename function "readFile" to match the regular expression ^[a-z_][a-z0-9_]*$.
+2026-04-28 11:32:20: INFO - Codigo: teste_erros.py	Linha: 35	Issue: Rename this local variable "largeList" to match the regular expression ^[_a-z][a-z0-9_]*$.
+2026-04-28 11:32:20: INFO - Codigo dos arquivos extraidos com sucesso
+2026-04-28 11:32:47: INFO - HTTP Request: POST https://eyq-incubator.america.fabric.ey.com/eyq/us/api/openai/deployments/gpt-4o/chat/completions?api-version=2024-06-01 "HTTP/1.1 200 OK"
+2026-04-28 11:33:02: INFO - HTTP Request: POST https://eyq-incubator.america.fabric.ey.com/eyq/us/api/openai/deployments/gpt-4o/chat/completions?api-version=2024-06-01 "HTTP/1.1 200 OK"
+2026-04-28 11:33:08: INFO - HTTP Request: POST https://eyq-incubator.america.fabric.ey.com/eyq/us/api/openai/deployments/gpt-4o/chat/completions?api-version=2024-06-01 "HTTP/1.1 200 OK"
+2026-04-28 11:33:11: INFO - HTTP Request: POST https://eyq-incubator.america.fabric.ey.com/eyq/us/api/openai/deployments/gpt-4o/chat/completions?api-version=2024-06-01 "HTTP/1.1 200 OK"
+2026-04-28 11:33:19: INFO - HTTP Request: POST https://eyq-incubator.america.fabric.ey.com/eyq/us/api/openai/deployments/gpt-4o/chat/completions?api-version=2024-06-01 "HTTP/1.1 200 OK"
+2026-04-28 11:33:21: INFO - HTTP Request: POST https://eyq-incubator.america.fabric.ey.com/eyq/us/api/openai/deployments/gpt-4o/chat/completions?api-version=2024-06-01 "HTTP/1.1 200 OK"
